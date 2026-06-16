@@ -1,12 +1,5 @@
 import { Image } from 'expo-image';
-import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withSpring,
-  withDelay,
-} from 'react-native-reanimated';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -20,31 +13,10 @@ interface PortfolioHeaderProps {
 
 export function PortfolioHeader({ name, tagline }: PortfolioHeaderProps) {
   const colorScheme = useColorScheme() ?? 'light';
-  const imageScale = useSharedValue(0.8);
-  const imageOpacity = useSharedValue(0);
-  const textOpacity = useSharedValue(0);
-  const textTranslateY = useSharedValue(16);
-
-  useEffect(() => {
-    imageScale.value = withSpring(1, { damping: 12, stiffness: 100 });
-    imageOpacity.value = withDelay(100, withSpring(1, { damping: 12, stiffness: 100 }));
-    textOpacity.value = withDelay(300, withSpring(1, { damping: 16, stiffness: 120 }));
-    textTranslateY.value = withDelay(300, withSpring(0, { damping: 16, stiffness: 120 }));
-  }, [imageScale, imageOpacity, textOpacity, textTranslateY]);
-
-  const imageAnimatedStyle = useAnimatedStyle(() => ({
-    opacity: imageOpacity.value,
-    transform: [{ scale: imageScale.value }],
-  }));
-
-  const textAnimatedStyle = useAnimatedStyle(() => ({
-    opacity: textOpacity.value,
-    transform: [{ translateY: textTranslateY.value }],
-  }));
 
   return (
     <ThemedView style={styles.container}>
-      <Animated.View
+      <View
         style={[
           styles.avatarContainer,
           {
@@ -52,23 +24,21 @@ export function PortfolioHeader({ name, tagline }: PortfolioHeaderProps) {
             borderColor: Colors[colorScheme].primary,
             shadowColor: Colors[colorScheme].primary,
           },
-          imageAnimatedStyle,
         ]}>
         <Image
           source={require('@/assets/images/avatar.jpg')}
           style={styles.avatar}
           contentFit="cover"
-          transition={400}
         />
-      </Animated.View>
-      <Animated.View style={[styles.textContainer, textAnimatedStyle]}>
+      </View>
+      <View style={styles.textContainer}>
         <ThemedText type="title" style={styles.name}>
           {name}
         </ThemedText>
         <View style={styles.taglineContainer}>
           <ThemedText style={styles.tagline}>{tagline}</ThemedText>
         </View>
-      </Animated.View>
+      </View>
     </ThemedView>
   );
 }
