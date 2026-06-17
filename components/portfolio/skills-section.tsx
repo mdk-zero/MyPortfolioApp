@@ -7,7 +7,6 @@ import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import type { Skill } from '@/constants/portfolio-data';
 
-import { AnimatedSection } from './animated-section';
 import { SectionHeader } from './section-header';
 import { StaggeredItem } from './staggered-list';
 
@@ -50,9 +49,9 @@ interface SkillsSectionProps {
 export function SkillsSection({ skills }: SkillsSectionProps) {
   return (
     <ThemedView style={styles.container}>
-      <AnimatedSection>
+      <ThemedView>
         <SectionHeader title="Technical Skills" />
-      </AnimatedSection>
+      </ThemedView>
       <View style={styles.chipContainer}>
         {skills.map((skill, index) => (
           <SkillChip key={skill.name} skill={skill} index={index} />

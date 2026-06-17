@@ -1,11 +1,10 @@
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import type { Certificate } from '@/constants/portfolio-data';
 
-import { AnimatedPressableCard } from './animated-pressable';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 
 interface CertificateItemProps {
@@ -17,8 +16,7 @@ export function CertificateItem({ certificate, onOpenLink }: CertificateItemProp
   const colorScheme = useColorScheme() ?? 'light';
 
   return (
-    <AnimatedPressableCard
-      scale={0.98}
+    <Pressable
       onPress={() => certificate.url && onOpenLink(certificate.url)}
       disabled={!certificate.url}
       style={[
@@ -41,7 +39,7 @@ export function CertificateItem({ certificate, onOpenLink }: CertificateItemProp
       {certificate.url && (
         <IconSymbol name="chevron.right" size={20} color={Colors[colorScheme].icon} />
       )}
-    </AnimatedPressableCard>
+    </Pressable>
   );
 }
 

@@ -1,7 +1,6 @@
 import { Linking, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedSection } from '@/components/portfolio/animated-section';
 import { CertificateItem } from '@/components/portfolio/certificate-item';
 import { SectionHeader } from '@/components/portfolio/section-header';
 import { StaggeredItem } from '@/components/portfolio/staggered-list';
@@ -21,13 +20,13 @@ export default function CertificatesScreen() {
     <SafeAreaView edges={['top']} style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <ThemedView style={styles.container}>
-          <AnimatedSection>
+          <ThemedView>
             <SectionHeader title="Certificates" />
             <ThemedText style={styles.intro}>
               Professional certifications and achievements across {portfolioProfile.certificatesCount}{' '}
               tech areas.
             </ThemedText>
-          </AnimatedSection>
+          </ThemedView>
           {portfolioProfile.certificates.map((certificate, index) => (
             <StaggeredItem key={certificate.id} index={index} staggerDelay={60}>
               <CertificateItem certificate={certificate} onOpenLink={handleOpenLink} />

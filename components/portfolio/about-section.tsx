@@ -5,7 +5,6 @@ import { ThemedView } from '@/components/themed-view';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 
-import { AnimatedSection } from './animated-section';
 import { SectionHeader } from './section-header';
 
 interface AboutSectionProps {
@@ -18,15 +17,13 @@ interface AboutSectionProps {
 interface StatItemProps {
   value: number | string;
   label: string;
-  delay: number;
 }
 
-function StatItem({ value, label, delay }: StatItemProps) {
+function StatItem({ value, label }: StatItemProps) {
   const colorScheme = useColorScheme() ?? 'light';
 
   return (
-    <AnimatedSection
-      delay={delay}
+    <ThemedView
       style={[
         styles.statCard,
         {
@@ -38,7 +35,7 @@ function StatItem({ value, label, delay }: StatItemProps) {
         {value}
       </ThemedText>
       <ThemedText style={styles.statLabel}>{label}</ThemedText>
-    </AnimatedSection>
+    </ThemedView>
   );
 }
 
@@ -52,10 +49,10 @@ export function AboutSection({
 
   return (
     <ThemedView style={styles.container}>
-      <AnimatedSection>
+      <ThemedView>
         <SectionHeader title="About Me" />
-      </AnimatedSection>
-      <AnimatedSection delay={100}>
+      </ThemedView>
+      <ThemedView>
         <ThemedView
           style={[
             styles.bioCard,
@@ -66,11 +63,11 @@ export function AboutSection({
           ]}>
           <ThemedText style={styles.bio}>{bio}</ThemedText>
         </ThemedView>
-      </AnimatedSection>
+      </ThemedView>
       <View style={styles.statsRow}>
-        <StatItem value={`${yearsOfExperience}+`} label="Years" delay={200} />
-        <StatItem value={`${projectsCompleted}+`} label="Projects" delay={300} />
-        <StatItem value={certificatesCount} label="Certificates" delay={400} />
+        <StatItem value={`${yearsOfExperience}+`} label="Years" />
+        <StatItem value={`${projectsCompleted}+`} label="Projects" />
+        <StatItem value={certificatesCount} label="Certificates" />
       </View>
     </ThemedView>
   );

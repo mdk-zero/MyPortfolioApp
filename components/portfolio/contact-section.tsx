@@ -1,4 +1,4 @@
-import { Linking, StyleSheet, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -6,8 +6,6 @@ import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import type { SocialLink } from '@/constants/portfolio-data';
 
-import { AnimatedPressableCard } from './animated-pressable';
-import { AnimatedSection } from './animated-section';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 
 interface ContactSectionProps {
@@ -36,16 +34,16 @@ export function ContactSection({ email, location, socials }: ContactSectionProps
 
   return (
     <ThemedView style={styles.container}>
-      <AnimatedSection style={styles.header}>
+      <ThemedView style={styles.header}>
         <ThemedText type="title" style={styles.title}>
           Let&apos;s Work Together
         </ThemedText>
         <ThemedText style={styles.subtitle}>
           Have a project in mind? Send a message and I&apos;ll get back to you within 24 hours.
         </ThemedText>
-      </AnimatedSection>
+      </ThemedView>
 
-      <AnimatedSection delay={150} style={styles.cardContainer}>
+      <ThemedView style={styles.cardContainer}>
         <ThemedView
           style={[
             styles.contactCard,
@@ -55,7 +53,7 @@ export function ContactSection({ email, location, socials }: ContactSectionProps
               borderColor: Colors[colorScheme].border,
             },
           ]}>
-          <AnimatedPressableCard
+          <Pressable
             onPress={handleEmailPress}
             style={[
               styles.emailButton,
@@ -63,7 +61,7 @@ export function ContactSection({ email, location, socials }: ContactSectionProps
             ]}>
             <IconSymbol name="envelope.fill" size={22} color="#ffffff" />
             <ThemedText style={styles.emailButtonText}>Email Me</ThemedText>
-          </AnimatedPressableCard>
+          </Pressable>
 
           <View style={styles.divider} />
 
@@ -89,16 +87,15 @@ export function ContactSection({ email, location, socials }: ContactSectionProps
             <ThemedText style={styles.infoText}>{location}</ThemedText>
           </View>
         </ThemedView>
-      </AnimatedSection>
+      </ThemedView>
 
-      <AnimatedSection delay={300}>
+      <ThemedView>
         <ThemedText style={styles.socialsLabel}>Find me on</ThemedText>
         <View style={styles.socialsContainer}>
           {socials.map((social, index) => (
-            <AnimatedPressableCard
+            <Pressable
               key={social.id}
               onPress={() => handleSocialPress(social.url)}
-              scale={0.95}
               style={[
                 styles.socialButton,
                 {
@@ -108,10 +105,10 @@ export function ContactSection({ email, location, socials }: ContactSectionProps
                 },
               ]}>
               <ThemedText style={styles.socialName}>{social.name}</ThemedText>
-            </AnimatedPressableCard>
+            </Pressable>
           ))}
         </View>
-      </AnimatedSection>
+      </ThemedView>
     </ThemedView>
   );
 }

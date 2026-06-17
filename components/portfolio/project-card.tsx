@@ -1,5 +1,5 @@
 import FontAwesome5 from '@expo/vector-icons/FontAwesome5';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -7,7 +7,6 @@ import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import type { Project } from '@/constants/portfolio-data';
 
-import { AnimatedPressableCard } from './animated-pressable';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 
 interface ProjectCardProps {
@@ -19,7 +18,7 @@ export function ProjectCard({ project, onOpenLink }: ProjectCardProps) {
   const colorScheme = useColorScheme() ?? 'light';
 
   return (
-    <AnimatedPressableCard scale={0.98}>
+    <Pressable>
       <ThemedView
         style={[
           styles.card,
@@ -63,8 +62,7 @@ export function ProjectCard({ project, onOpenLink }: ProjectCardProps) {
 
           <View style={styles.actionsRow}>
             {project.liveUrl && (
-              <AnimatedPressableCard
-                scale={0.95}
+              <Pressable
                 onPress={() => onOpenLink(project.liveUrl!)}
                 style={styles.actionButton}>
                 <IconSymbol
@@ -75,11 +73,10 @@ export function ProjectCard({ project, onOpenLink }: ProjectCardProps) {
                 <ThemedText type="link" style={styles.actionText}>
                   Live
                 </ThemedText>
-              </AnimatedPressableCard>
+              </Pressable>
             )}
             {project.codeUrl && (
-              <AnimatedPressableCard
-                scale={0.95}
+              <Pressable
                 onPress={() => onOpenLink(project.codeUrl!)}
                 style={styles.actionButton}>
                 <IconSymbol
@@ -90,12 +87,12 @@ export function ProjectCard({ project, onOpenLink }: ProjectCardProps) {
                 <ThemedText type="link" style={styles.actionText}>
                   Code
                 </ThemedText>
-              </AnimatedPressableCard>
+              </Pressable>
             )}
           </View>
         </View>
       </ThemedView>
-    </AnimatedPressableCard>
+    </Pressable>
   );
 }
 

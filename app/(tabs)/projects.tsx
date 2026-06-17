@@ -1,7 +1,6 @@
 import { Linking, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedSection } from '@/components/portfolio/animated-section';
 import { ProjectCard } from '@/components/portfolio/project-card';
 import { SectionHeader } from '@/components/portfolio/section-header';
 import { StaggeredItem } from '@/components/portfolio/staggered-list';
@@ -21,13 +20,13 @@ export default function ProjectsScreen() {
     <SafeAreaView edges={['top']} style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <ThemedView style={styles.container}>
-          <AnimatedSection>
+          <ThemedView>
             <SectionHeader title="Featured Projects" />
             <ThemedText style={styles.intro}>
               A selection of projects that showcase full-stack development, UI/UX design, and
               real-world problem solving.
             </ThemedText>
-          </AnimatedSection>
+          </ThemedView>
           {portfolioProfile.projects.map((project, index) => (
             <StaggeredItem key={project.id} index={index} staggerDelay={100}>
               <ProjectCard project={project} onOpenLink={handleOpenLink} />
